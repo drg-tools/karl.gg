@@ -7,9 +7,9 @@ return [
      */
     'banner' => [
         'enabled' => true,
-        'message' => 'Have feedback on the new Karl.gg? Tell us what’s working, what’s getting in your way, or what you’d like to see improved on Discord. Please keep loadout posts focused on builds so players can find them easily.',
-        'link' => 'https://discord.gg/pdh5RMf',
-        'link_label' => 'Share feedback on Discord',
+        'message' => 'Season 07: Contingency Protocol is live, and all 22 new overclocks are in the builder.',
+        'link' => '/blog/47',
+        'link_label' => 'Read the Season 7 update',
     ],
 
     /*
