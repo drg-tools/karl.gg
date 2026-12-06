@@ -27,11 +27,11 @@ class CalculatorPageTest extends TestCase
         $response = $this->get('/calculator')->assertOk();
 
         $this->assertMatchesRegularExpression(
-            '#<a href="'.preg_quote(route('calculator'), '#').'" class="site-nav__menu-link is-active"\s+aria-current="page"#',
+            '#<a href="'.preg_quote(route('calculator'), '#').'" class="site-nav__menu-link is-active"\s+aria-current="page"\s*>\s*Calculator\s*</a>#',
             $response->getContent()
         );
         $this->assertMatchesRegularExpression(
-            '#<a[^>]+href="'.preg_quote(route('calculator'), '#').'"[^>]*>\s*Calculator <span class="site-nav__badge">Beta</span>\s*</a>#',
+            '#<a href="'.preg_quote(route('calculator'), '#').'" class="site-nav__mobile-link"\s*>\s*Calculator\s*</a>#',
             $this->get('/blog')->assertOk()->getContent()
         );
     }
