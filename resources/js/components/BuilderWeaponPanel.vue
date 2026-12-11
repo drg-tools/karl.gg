@@ -4,7 +4,7 @@
             <div class="section-heading">
                 <div>
                     <p class="terminal-label">
-                        Step 0{{ slot }} of 05
+                        Step 0{{ slot }} of 06
                         <template v-if="className"> · {{ className }}</template>
                     </p>
                     <h2>

@@ -156,6 +156,7 @@ class LoadoutResource extends AdminResource
             Select::make('overclocks')->relationship('overclocks', 'overclock_name')->searchable()->preload()->multiple(),
             Select::make('equipment_mods')->relationship('equipment_mods', 'mod_name')->searchable()->preload()->multiple(),
             Select::make('throwable_id')->relationship('throwable', 'name')->searchable()->preload(),
+            Select::make('perks')->relationship('perks', 'name')->searchable()->preload()->multiple()->maxItems(5),
         ];
     }
 

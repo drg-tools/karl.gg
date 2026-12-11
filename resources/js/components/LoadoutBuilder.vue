@@ -6,7 +6,9 @@
     >
         <header class="workbench-intro">
             <h1>
-                {{ config.method === "PUT" ? "Edit loadout" : "Build a loadout" }}
+                {{
+                    config.method === "PUT" ? "Edit loadout" : "Build a loadout"
+                }}
             </h1>
             <div class="builder-mode" role="group" aria-label="Builder layout">
                 <button
@@ -132,8 +134,8 @@
                         }}?</strong
                     >
                     <p>
-                        Weapon and equipment selections will be reset. Your name
-                        and guide will stay.
+                        Weapon and equipment selections will be reset. Your
+                        perks, name and guide will stay.
                     </p>
                 </div>
                 <div class="notice-actions">
@@ -204,7 +206,10 @@
                     </div>
                     <div class="rail-heading">
                         <span class="terminal-label">Your loadout</span
-                        ><span>{{ configuredCount }} / 4</span>
+                        ><span
+                            >{{ configuredCount }} /
+                            {{ sections.length - 1 }}</span
+                        >
                     </div>
                     <button
                         v-for="(section, index) in sections"
@@ -214,6 +219,7 @@
                         :class="{
                             'is-active': activeSection === section.key,
                             'is-configured': sectionConfigured(section.key),
+                            'is-new': section.isNew,
                         }"
                         :aria-current="
                             activeSection === section.key ? 'step' : undefined
@@ -228,7 +234,11 @@
                                 : String(index + 1).padStart(2, "0")
                         }}</span
                         ><span class="rail-text"
-                            ><strong>{{ section.label }}</strong
+                            ><strong
+                                >{{ section.label
+                                }}<span v-if="section.isNew" class="new-badge"
+                                    >New</span
+                                ></strong
                             ><small>{{
                                 sectionSummary(section.key)
                             }}</small></span
@@ -289,7 +299,7 @@
                             <div class="section-heading">
                                 <div>
                                     <p class="terminal-label">
-                                        Step 03 of 05 · {{ currentClass?.name }}
+                                        Step 03 of 06 · {{ currentClass?.name }}
                                     </p>
                                     <h2>Equipment</h2>
                                 </div>
@@ -416,7 +426,7 @@
                             <div class="section-heading">
                                 <div>
                                     <p class="terminal-label">
-                                        Step 04 of 05 · {{ currentClass?.name }}
+                                        Step 04 of 06 · {{ currentClass?.name }}
                                     </p>
                                     <h2>Throwable</h2>
                                 </div>
@@ -520,11 +530,20 @@
                                 <p>Optional. You can publish without one.</p>
                             </div>
                         </section>
+                        <BuilderPerkPanel
+                            v-else-if="activeSection === 'perks'"
+                            :perks="perks"
+                            :selected-ids="form.perks"
+                            :limits="perkLimits"
+                            :class-name="currentClass?.name"
+                            @toggle="togglePerk"
+                            @clear="form.perks = []"
+                        />
                         <section v-else class="review-section">
                             <div class="section-heading">
                                 <div>
                                     <p class="terminal-label">
-                                        Step 05 of 05 · Ready for deployment
+                                        Step 06 of 06 · Ready for deployment
                                     </p>
                                     <h2>Review &amp; publish</h2>
                                 </div>
@@ -641,6 +660,19 @@
                                         action-label="Edit"
                                         @action="goTo('throwable')"
                                     />
+                                    <BuilderKitCard
+                                        v-if="selectedPerks.length"
+                                        label="Perks"
+                                        :name="perkSummary()"
+                                        :accent="classDetails.color"
+                                        action-label="Edit"
+                                        @action="goTo('perks')"
+                                    >
+                                        <PerkStrip
+                                            :perks="selectedPerks"
+                                            :limits="perkLimits"
+                                        />
+                                    </BuilderKitCard>
                                 </div>
                                 <div class="publish-fields">
                                     <label for="loadout-name"
@@ -768,6 +800,8 @@
 import BuilderCompactView from "./BuilderCompactView.vue";
 import BuilderModGrid from "./BuilderModGrid.vue";
 import BuilderWeaponPanel from "./BuilderWeaponPanel.vue";
+import BuilderPerkPanel from "./BuilderPerkPanel.vue";
+import PerkStrip from "./PerkStrip.vue";
 import { computed, reactive, ref, watch } from "vue";
 import BuilderStatReadout from "./BuilderStatReadout.vue";
 import BuilderKitCard from "./BuilderKitCard.vue";
@@ -805,6 +839,9 @@ const {
     activeWeaponSlot,
     activeEquipment,
     selectedThrowable,
+    perks,
+    perkLimits,
+    selectedPerks,
     configuredCount,
     nextLabel,
     loadCatalog,
@@ -818,6 +855,8 @@ const {
     chooseWeapon,
     clearWeapon,
     chooseOverclock,
+    perkSummary,
+    togglePerk,
     cleanDescription,
     sectionConfigured,
     sectionSummary,
@@ -838,8 +877,16 @@ const builder = reactive(builderState);
 
 const builderModeKey = "karl:builder-mode";
 const builderModes = [
-    { key: "guided", label: "Guided", hint: "Step by step, with full upgrade details" },
-    { key: "compact", label: "Compact", hint: "Every tree on one screen, icons only" },
+    {
+        key: "guided",
+        label: "Guided",
+        hint: "Step by step, with full upgrade details",
+    },
+    {
+        key: "compact",
+        label: "Compact",
+        hint: "Every tree on one screen, icons only",
+    },
 ];
 
 /**
@@ -848,7 +895,11 @@ const builderModes = [
  */
 const initialBuilderMode = readBuilderMode();
 const builderMode = ref(initialBuilderMode.mode);
-trackViewModeShown("builder", initialBuilderMode.mode, initialBuilderMode.source);
+trackViewModeShown(
+    "builder",
+    initialBuilderMode.mode,
+    initialBuilderMode.source
+);
 watch(builderMode, (mode, previousMode) => {
     trackViewModeChange("builder", previousMode, mode);
     try {

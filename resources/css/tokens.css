@@ -25,4 +25,9 @@
     --karl-amber-2: #ffc04d;
     --karl-amber-deep: #c97b00;
     --karl-amber-ink: #1f1200;
+
+    /* Perk tiles, after the in-game equipment screen: crimson passive, teal active. */
+    --karl-perk-passive: #d23f66;
+    --karl-perk-active: #4fd3b4;
+    --karl-perk-well: #0f0b07;
 }

@@ -1,0 +1,209 @@
+{
+    "source": "https://deeprockgalactic.wiki.gg/wiki/Perks",
+    "reviewed_at": "2026-12-07",
+    "notes": [
+        "Descriptions are each perk's highest rank: Karl.gg assumes every perk is fully upgraded.",
+        "Taunt's wiki entry was marked outdated, so its description follows the Season 7 preview without figures.",
+        "Proficiency perks have their own slot and are not included."
+    ],
+    "perks": [
+        {
+            "name": "Beast Master",
+            "type": "active",
+            "icon": "beast-master",
+            "description": "Active: Charm a Glyphid Grunt to become your loyal companion. You can only have one tamed Grunt at a time.\n(2.5 minutes cooldown)\nTamed Grunts deal 400% more damage to their targets!\nTamed Grunts are 100% tougher!\nTamed Grunts draw up to 100% more aggro!"
+        },
+        {
+            "name": "Berzerker",
+            "type": "active",
+            "icon": "berzerker",
+            "description": "Active: Go berzerk for 15 seconds, during which you get boosted melee damage and a lightning-fast pickaxe Power Attack recharge, and Power Attacks deal full damage with no falloff.\n(3 minute cooldown)"
+        },
+        {
+            "name": "Dash",
+            "type": "active",
+            "icon": "dash",
+            "description": "Active: Get out of trouble with a short burst of speed.\nWhile dashing, you ignore all slowdown effects.\n(25 second cooldown)"
+        },
+        {
+            "name": "Fear the Beard",
+            "type": "active",
+            "icon": "fear-the-beard",
+            "description": "Active: Strike fear into the hearts of bugs and monsters! Let out a roar that stuns or slows nearby enemies for 7 seconds. Enemies that resist the stun are feared instead!\n(60 seconds cooldown)"
+        },
+        {
+            "name": "Field Medic",
+            "type": "active",
+            "icon": "field-medic",
+            "description": "Passive: Leave no dwarf behind! You revive teammates 30% faster!\nUpon reviving someone, nearby enemies flee!\nActive: Once per mission, you can get a downed teammate instantly back on their feet!"
+        },
+        {
+            "name": "Heightened Senses",
+            "type": "active",
+            "icon": "heightened-senses",
+            "description": "Passive: You get an early warning when a creature is about to grab you.\nActive: 2 times per mission, you can escape after being grabbed, killing your captor in the process!\n(5 second cooldown)"
+        },
+        {
+            "name": "Hover Boots",
+            "type": "active",
+            "icon": "hover-boots",
+            "description": "Active: Fancy boots that let you hover in midair for 3.5 seconds.\n(60 second cooldown)"
+        },
+        {
+            "name": "Iron Will",
+            "type": "active",
+            "icon": "iron-will",
+            "description": "Active: Never give up! Once per mission, get back into the fight with all your weapons reloaded and a rage-fueled strength for a 12 second last stand before going down for good!\nWhile in this state you move faster, hit harder, and are resistant to slowdowns.\nMake it count!"
+        },
+        {
+            "name": "Liquid Courage",
+            "type": "active",
+            "icon": "liquid-courage",
+            "description": "Active: Sneak a hip flask of something a little stronger than beer with you on missions! Drink it to gain a temporary boost to movement speed, damage resistance, and melee damage! Be advised: It's strong stuff, so expect to be a little tipsy!\nThis buff lasts for 24 seconds!\n(Replenished when resupplying)"
+        },
+        {
+            "name": "Management's Favorite",
+            "type": "active",
+            "icon": "managements-favorite",
+            "description": "Active: Someone in Management believes in you! Once per mission, go into Nitra debt to call in a resupply you can't afford. PSA: Don't try calling in any favors while you're already in debt!\n(Available 2 minutes into the mission)\nPassive: Supply pods drop 50% faster when requested by you!"
+        },
+        {
+            "name": "See You In Hell",
+            "type": "active",
+            "icon": "see-you-in-hell",
+            "description": "Passive: Right after an enemy hits you with a melee attack you get a temporary melee damage bonus.\nActive: 3 times each mission, you can trigger a large neuro-pulse explosion after you go down. A residual neuro-electric field will electrocute and scare off enemies.\n(1 minute cooldown)\nNeuro-pulse radius increased!"
+        },
+        {
+            "name": "Shield Link",
+            "type": "active",
+            "icon": "shield-link",
+            "description": "Passive: Whenever you are within 7m of a teammate, both of your shields recharge 50% faster!\nActive: You can overcharge a teammate’s shield to 300% for 35 seconds.\n(1.5 minute cooldown)"
+        },
+        {
+            "name": "Taunt",
+            "type": "active",
+            "icon": "taunt",
+            "description": "Active: Draw nearby enemies to attack you for a short time, and you take less damage while it lasts."
+        },
+        {
+            "name": "Born Ready",
+            "type": "passive",
+            "icon": "born-ready",
+            "description": "Unequipped weapons automatically reload after 5 seconds."
+        },
+        {
+            "name": "Clock Out Fervor",
+            "type": "passive",
+            "icon": "clock-out-fervor",
+            "description": "You thrive in a high-stress work environment! When the drop pod is called at the end of a mission, gain the following benefits:\nIncrease movement speed by 20%.\nIncrease revive speed by 60%."
+        },
+        {
+            "name": "Deep Pockets",
+            "type": "passive",
+            "icon": "deep-pockets",
+            "description": "Leave nothing behind! Each of your mineral pouches hold +15 more valuables!"
+        },
+        {
+            "name": "Elemental Insulation",
+            "type": "passive",
+            "icon": "elemental-insulation",
+            "description": "Get 30% resistance to all elemental damage."
+        },
+        {
+            "name": "Friendly",
+            "type": "passive",
+            "icon": "friendly",
+            "description": "Through the power of friendship you both take and deal 50% less damage from friendly fire!"
+        },
+        {
+            "name": "Hold the Line",
+            "type": "passive",
+            "icon": "hold-the-line",
+            "description": "Stand together! While a teammate is within range, you gain 9% damage resistance.\nTeammates within range gain 5% damage resistance from you. Stacks with other dwarves' Hold the Line.\nRange: 6m!"
+        },
+        {
+            "name": "It's a Bug Thing",
+            "type": "passive",
+            "icon": "its-a-bug-thing",
+            "description": "For some reason, Loot Bugs explode whenever you get within 5m of them…!"
+        },
+        {
+            "name": "Momentum Strike",
+            "type": "passive",
+            "icon": "momentum-strike",
+            "description": "Each Pick Axe kill instantly reduces your Power Attack cooldown by 4 seconds.\nPick Axe hits on flying enemies deal +100% damage."
+        },
+        {
+            "name": "Precision Streak",
+            "type": "passive",
+            "icon": "precision-streak",
+            "description": "Line 'em up and knock 'em down! A weak point kill grants a 5 second bonus to reload speed, accuracy, and recoil reduction!\n(3 second cooldown after the bonus ends)"
+        },
+        {
+            "name": "Pressure Performer",
+            "type": "passive",
+            "icon": "pressure-performer",
+            "description": "On your feet, Miner! When a teammate goes down, you get faster and tougher! The effect lasts for 30 seconds!\nIncrease movement speed by 10% when a teammate is downed.\nIncrease damage resistance by 15% when a teammate is downed.\nBonus is doubled if you are the last dwarf standing."
+        },
+        {
+            "name": "Resupplier",
+            "type": "passive",
+            "icon": "resupplier",
+            "description": "You’re a busy dwarf, got aliens to shoot!\nStock up on Ammo and Health 50% faster at the Resupply Pod.\nRegain an extra 25% health when you resupply!\nAfter resupplying, all weapons instantly reload!"
+        },
+        {
+            "name": "Second Chance",
+            "type": "passive",
+            "icon": "second-chance",
+            "description": "Keep holding on! The first time you would go down, you instead drop to 1 health, and an emergency shield generator provides you with 200 temporary hit points, absorbing the remainder of the blow.\nThe emergency shields decay at a rate of 100 per second, granting a bonus to movement speed and slowdown resistance while active.\nYou can't benefit from this perk again until you spend 30 consecutive seconds at full health!"
+        },
+        {
+            "name": "Second Wind",
+            "type": "passive",
+            "icon": "second-wind",
+            "description": "Get a 12% sprint speed boost.\nEffect activates after running for 3.5 seconds and keeps its momentum briefly if you're interrupted."
+        },
+        {
+            "name": "Splatter Shield",
+            "type": "passive",
+            "icon": "splatter-shield",
+            "description": "Get splattered! Whenever a bug dies near you, instantly restore 1 of your Shield\nLarger bugs restore 2 instead.\nWorks on bugs that die within 15m of you."
+        },
+        {
+            "name": "Strong Arm",
+            "type": "passive",
+            "icon": "strong-arm",
+            "description": "You throw flares with 60% more force than the average Dwarf! Woosh!\nGems and other heavy objects get a 30% bonus throwing force.\nYour pickaxe does 20 bonus damage\nYour pickaxe digs through dirt faster"
+        },
+        {
+            "name": "Sweet Tooth",
+            "type": "passive",
+            "icon": "sweet-tooth",
+            "description": "Getting a taste for that stuff! Get 30% more healing from consuming Red Sugar!\n20% movement speed bonus for 10 seconds after consuming Red Sugar!"
+        },
+        {
+            "name": "Thorns",
+            "type": "passive",
+            "icon": "thorns",
+            "description": "Any time an enemy hits you with a melee attack it will itself take 24 damage."
+        },
+        {
+            "name": "Unstoppable",
+            "type": "passive",
+            "icon": "unstoppable",
+            "description": "Nothing holds you back! Environmental slow-down effects are reduced by 70%!\nYou move 30% faster while carrying heavy objects!\nYou can sprint even when slowed!"
+        },
+        {
+            "name": "Vampire",
+            "type": "passive",
+            "icon": "vampire",
+            "description": "Good thing you work underground!\nRegain 5 health when you kill a medium sized or larger creature with a melee attack!"
+        },
+        {
+            "name": "Veteran Depositor",
+            "type": "passive",
+            "icon": "veteran-depositor",
+            "description": "Expert bucket handling! You now deposit valuables into the MULE and Drop Pod 50% faster!\n35% Damage Reduction while within 14m of the MULE!"
+        }
+    ]
+}

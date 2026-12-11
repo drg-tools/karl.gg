@@ -1744,3 +1744,179 @@
         opacity: 0.35;
     }
 }
+
+/* Perks step: the equipped strip on top, every perk as a tile below, and the hovered perk beside them. */
+#loadout-builder .loadout-workbench {
+    .perk-slots {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+        margin-bottom: 22px;
+        padding: 12px 14px;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+    }
+    .perk-slots .perk-badge {
+        --perk-size: 44px;
+    }
+    .perk-slots button.perk-badge:hover,
+    .perk-slots button.perk-badge:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 2px;
+    }
+    .perk-slot-counts {
+        display: grid;
+        gap: 2px;
+        font: 12px var(--mono);
+        color: var(--muted);
+    }
+    .perk-slot-counts b {
+        font-weight: 600;
+        color: var(--ink);
+    }
+    .perk-clear {
+        margin-left: auto;
+    }
+    .perk-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 24px;
+        align-items: start;
+    }
+    .perk-group + .perk-group {
+        margin-top: 22px;
+    }
+    .perk-count {
+        font-size: 12px;
+        color: var(--muted);
+    }
+    .perk-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 6px;
+        margin-top: 10px;
+    }
+    .perk-choice {
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        gap: 7px;
+        padding: 10px 6px 9px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.2;
+        color: var(--ink-2);
+        background: var(--panel);
+        border: 1px solid var(--line);
+    }
+    .perk-choice .perk-badge {
+        --perk-size: 46px;
+    }
+    .perk-choice:hover {
+        border-color: var(--line-2);
+        background: var(--panel-2);
+        color: var(--ink);
+    }
+    .perk-choice:hover .perk-badge img {
+        opacity: 0.9;
+    }
+    .perk-choice:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 1px;
+    }
+    .perk-choice[aria-pressed="true"] {
+        color: var(--ink);
+        border-color: var(--amber);
+        background: var(--amber-wash);
+    }
+    .perk-choice.is-unavailable {
+        opacity: 0.4;
+    }
+    .perk-notice {
+        min-height: 20px;
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: var(--unstable);
+    }
+    .perk-inspector {
+        position: sticky;
+        top: 16px;
+        display: grid;
+        justify-items: start;
+        gap: 8px;
+        padding: 16px;
+        font-size: 13px;
+        color: var(--ink-2);
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-top: 2px solid var(--amber);
+    }
+    .perk-inspector .perk-badge {
+        --perk-size: 60px;
+        margin-bottom: 4px;
+    }
+    .perk-inspector strong {
+        font: 400 26px/1 var(--display);
+        letter-spacing: 0.01em;
+        color: var(--ink);
+    }
+    .perk-inspector p {
+        white-space: pre-line;
+    }
+    .perk-inspector .upgrade-help {
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 900px) {
+    #loadout-builder .loadout-workbench {
+        .perk-layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .perk-inspector {
+            position: static;
+        }
+    }
+}
+
+@media (max-width: 520px) {
+    #loadout-builder .loadout-workbench {
+        .perk-slots .perk-badge {
+            --perk-size: 36px;
+        }
+        .perk-grid {
+            grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+        }
+    }
+}
+
+/* "New" tag for a recently added builder section, shared by the guided rail and the compact cards. */
+#loadout-builder .loadout-workbench {
+    .new-badge {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 1px 5px;
+        border-radius: 3px;
+        font: 700 9px/1.4 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        vertical-align: 1px;
+        color: var(--karl-amber-ink);
+        background: var(--amber);
+    }
+    @media (max-width: 700px) {
+        /* The rail shows only numbers here, so a dot on the number stands in for the tag. */
+        .rail-item.is-new::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: calc(50% + 10px);
+            z-index: 2;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--amber);
+        }
+    }
+}

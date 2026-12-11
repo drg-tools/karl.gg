@@ -10,6 +10,7 @@ use App\Models\EquipmentMod;
 use App\Models\Gun;
 use App\Models\Loadout;
 use App\Models\Mod;
+use App\Models\Perk;
 use App\SaveLoadout;
 use Artesaos\SEOTools\Facades\SEOTools;
 use Illuminate\Http\JsonResponse;
@@ -20,7 +21,7 @@ class BuilderController extends Controller
 {
     public function create(Request $request, ?int $loadoutId = null): View
     {
-        $loadout = $loadoutId ? Loadout::with('mods', 'overclocks', 'equipment_mods')->findOrFail($loadoutId) : null;
+        $loadout = $loadoutId ? Loadout::with('mods', 'overclocks', 'equipment_mods', 'perks')->findOrFail($loadoutId) : null;
         $canUpdate = $loadout && ($request->user()?->can('update', $loadout) ?? false);
         $handoff = $loadout ? null : $this->calculatorHandoff($request);
         SEOTools::setTitle('Build a Deep Rock Galactic Loadout');
@@ -35,7 +36,13 @@ class BuilderController extends Controller
                 'character_id' => $loadout->character_id, 'throwable_id' => $loadout->throwable_id,
                 'mods' => $loadout->mods->modelKeys(), 'overclocks' => $loadout->overclocks->modelKeys(),
                 'equipment_mods' => $loadout->equipment_mods->modelKeys(),
+                'perks' => $loadout->perks->modelKeys(),
             ] : $handoff['initial'] ?? null,
+            'perks' => Perk::orderBy('name')->get()->map(fn (Perk $perk): array => [
+                'id' => $perk->id, 'name' => $perk->name, 'type' => $perk->type,
+                'description' => $perk->description, 'icon' => $perk->iconUrl(),
+            ]),
+            'perkLimits' => Perk::SLOT_LIMITS,
             'weapons' => $handoff['weapons'] ?? null,
             'saveUrl' => $canUpdate ? route('builder.update', $loadout) : route('builder.store'),
             'method' => $canUpdate ? 'PUT' : 'POST',

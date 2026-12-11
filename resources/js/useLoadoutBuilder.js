@@ -41,6 +41,8 @@ export function useLoadoutBuilder(config) {
         { key: "secondary", label: "Secondary weapon" },
         { key: "equipment", label: "Equipment" },
         { key: "throwable", label: "Throwable" },
+        // Flagged "New" in the guided rail; drop isNew once perks have settled in.
+        { key: "perks", label: "Perks", isNew: true },
         { key: "review", label: "Review & publish" },
     ];
     const form = reactive({
@@ -51,8 +53,12 @@ export function useLoadoutBuilder(config) {
         mods: [],
         overclocks: [],
         equipment_mods: [],
+        perks: [],
         ...config.initial,
     });
+    /** Every perk, shared by all classes, and how many of each type fit. */
+    const perks = config.perks || [];
+    const perkLimits = config.perkLimits || { passive: 3, active: 2 };
     const weapons = reactive({ 1: null, 2: null });
     const overclocks = reactive({ 1: null, 2: null });
     const catalog = ref(null);
@@ -109,6 +115,9 @@ export function useLoadoutBuilder(config) {
             (throwable) => throwable.id === form.throwable_id
         )
     );
+    const selectedPerks = computed(() =>
+        perks.filter((perk) => form.perks.includes(perk.id))
+    );
     const configuredCount = computed(
         () =>
             sections.filter(
@@ -122,7 +131,8 @@ export function useLoadoutBuilder(config) {
                 primary: "Secondary weapon",
                 secondary: "Equipment",
                 equipment: "Throwables",
-                throwable: "Review loadout",
+                throwable: "Perks",
+                perks: "Review loadout",
             }[activeSection.value])
     );
 
@@ -322,6 +332,32 @@ export function useLoadoutBuilder(config) {
         form.overclocks = [overclocks[1], overclocks[2]].filter(Boolean);
         metrics[slot] = null;
     }
+    function equippedPerkCount(type) {
+        return selectedPerks.value.filter((perk) => perk.type === type).length;
+    }
+    function perkSlotsFull(type) {
+        return equippedPerkCount(type) >= perkLimits[type];
+    }
+    /** "3 passive · 2 active", leaving out a type with nothing equipped. */
+    function perkSummary() {
+        return Object.keys(perkLimits)
+            .filter((type) => equippedPerkCount(type))
+            .map((type) => `${equippedPerkCount(type)} ${type}`)
+            .join(" · ");
+    }
+    /**
+     * Equip or remove a perk. Returns false when every slot of its type is
+     * already taken, so the caller can explain why nothing changed.
+     */
+    function togglePerk(perk) {
+        if (form.perks.includes(perk.id)) {
+            form.perks = form.perks.filter((id) => id !== perk.id);
+            return true;
+        }
+        if (perkSlotsFull(perk.type)) return false;
+        form.perks = [...form.perks, perk.id];
+        return true;
+    }
     function cleanDescription(text) {
         return (text || "").replace(/<[^>]*>/g, "").replace(/\\n/g, " ");
     }
@@ -330,6 +366,7 @@ export function useLoadoutBuilder(config) {
             return !!selectedGun(key === "primary" ? 1 : 2);
         if (key === "equipment") return form.equipment_mods.length > 0;
         if (key === "throwable") return !!form.throwable_id;
+        if (key === "perks") return form.perks.length > 0;
         return false;
     }
     function sectionSummary(key) {
@@ -348,6 +385,7 @@ export function useLoadoutBuilder(config) {
                 : "Tools & armor";
         if (key === "throwable")
             return selectedThrowable.value?.name || "Your finishing touch";
+        if (key === "perks") return perkSummary() || "Shared by every class";
         return form.name || "Name it. Share it.";
     }
     function combination(slot) {
@@ -505,6 +543,10 @@ export function useLoadoutBuilder(config) {
             mods: data.form.mods,
             overclocks: data.form.overclocks,
             equipment_mods: data.form.equipment_mods,
+            perks: (Array.isArray(data.form.perks)
+                ? data.form.perks
+                : []
+            ).filter((id) => perks.some((perk) => perk.id === id)),
         });
         restoreWeapons = data.weapons;
         activeSection.value = sections.some(
@@ -625,6 +667,9 @@ export function useLoadoutBuilder(config) {
         activeWeaponSlot,
         activeEquipment,
         selectedThrowable,
+        perks,
+        perkLimits,
+        selectedPerks,
         configuredCount,
         nextLabel,
         loadCatalog,
@@ -639,6 +684,10 @@ export function useLoadoutBuilder(config) {
         chooseWeapon,
         clearWeapon,
         chooseOverclock,
+        equippedPerkCount,
+        perkSlotsFull,
+        perkSummary,
+        togglePerk,
         cleanDescription,
         sectionConfigured,
         sectionSummary,
