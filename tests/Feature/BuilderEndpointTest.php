@@ -10,6 +10,7 @@ use App\Models\Gun;
 use App\Models\Loadout;
 use App\Models\Mod;
 use App\Models\Patch;
+use App\Models\Perk;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -364,6 +365,69 @@ class BuilderEndpointTest extends TestCase
 
         $this->get(route('preview.show', $loadout->id))->assertOk()
             ->assertSee('data-share-url="'.route('preview.show', $loadout->id).'"', false);
+    }
+
+    public function test_perks_are_saved_shown_on_the_loadout_page_and_replaced_on_update(): void
+    {
+        $owner = User::factory()->create();
+        [$passive, $otherPassive] = Perk::factory()->count(2)->create(['description' => 'Unequipped weapons reload.'])->all();
+        $active = Perk::factory()->active()->create();
+        $input = $this->input() + ['perks' => [$passive->id, $active->id]];
+
+        $id = $this->actingAs($owner)->postJson('/build', $input)->assertCreated()->json('id');
+        $this->assertEqualsCanonicalizing([$passive->id, $active->id], Loadout::findOrFail($id)->perks->modelKeys());
+        $this->get('/preview/'.$id)->assertOk()->assertSeeText('1 passive · 1 active')
+            ->assertSeeText($passive->name)->assertSeeText('Unequipped weapons reload.')
+            ->assertSee('/assets/perks/'.$passive->icon.'.png', false);
+
+        $input['perks'] = [$otherPassive->id];
+        $this->putJson('/build/'.$id, $input)->assertOk();
+        $this->assertSame([$otherPassive->id], Loadout::findOrFail($id)->perks->modelKeys());
+    }
+
+    public function test_updating_without_perks_keeps_the_saved_perks(): void
+    {
+        $owner = User::factory()->create();
+        $perk = Perk::factory()->create();
+        $input = $this->input();
+        $id = $this->actingAs($owner)->postJson('/build', $input + ['perks' => [$perk->id]])->json('id');
+
+        $this->putJson('/build/'.$id, $input)->assertOk();
+
+        $this->assertSame([$perk->id], Loadout::findOrFail($id)->perks->modelKeys());
+    }
+
+    #[TestWith(['passive', 3])]
+    #[TestWith(['active', 2])]
+    public function test_more_perks_than_slots_of_a_type_are_rejected(string $type, int $limit): void
+    {
+        $input = $this->input();
+        $input['perks'] = Perk::factory()->count($limit + 1)->create(['type' => $type])->modelKeys();
+
+        $this->postJson('/build', $input)->assertUnprocessable()
+            ->assertJsonPath('errors.perks.0', "Choose up to {$limit} {$type} perks.");
+        $this->assertDatabaseCount('loadouts', 0);
+    }
+
+    public function test_unknown_perks_are_rejected(): void
+    {
+        $input = $this->input() + ['perks' => [999999]];
+
+        $this->postJson('/build', $input)->assertUnprocessable()->assertJsonValidationErrors('perks.0');
+        $this->assertDatabaseCount('loadouts', 0);
+    }
+
+    public function test_builder_bootstrap_lists_every_perk_and_the_saved_perks(): void
+    {
+        $perk = Perk::factory()->active()->create();
+        $id = $this->postJson('/build', $this->input() + ['perks' => [$perk->id]])->json('id');
+
+        $this->get('/build/'.$id)->assertOk()->assertViewHas('builder', fn (array $builder): bool => $builder['initial']['perks'] === [$perk->id]
+            && $builder['perkLimits'] === ['passive' => 3, 'active' => 2]
+            && $builder['perks']->firstWhere('id', $perk->id) === [
+                'id' => $perk->id, 'name' => $perk->name, 'type' => 'active',
+                'description' => $perk->description, 'icon' => '/assets/perks/'.$perk->icon.'.png',
+            ]);
     }
 
     private function input(): array

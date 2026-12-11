@@ -42,6 +42,7 @@ use Nagy\LaravelRating\Traits\Vote\Votable;
  * @property-read int|null $mods_count
  * @property-read Collection|Overclock[] $overclocks
  * @property-read int|null $overclocks_count
+ * @property-read Collection|Perk[] $perks
  * @property-read Throwable|null $throwable
  * @property-read Collection|Rating[] $votes
  * @property-read int|null $votes_count
@@ -129,6 +130,11 @@ class Loadout extends Model
     public function equipment_mods()
     {
         return $this->belongsToMany(EquipmentMod::class, 'loadout_equipment_mod');
+    }
+
+    public function perks()
+    {
+        return $this->belongsToMany(Perk::class, 'loadout_perk')->withTimestamps();
     }
 
     public function throwable()

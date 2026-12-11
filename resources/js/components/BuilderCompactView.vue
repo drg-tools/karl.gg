@@ -130,6 +130,14 @@
                 @pick="builder.form.throwable_id = $event"
                 @clear="builder.form.throwable_id = null"
             />
+            <BuilderCompactPerks
+                :perks="builder.perks"
+                :selected-ids="builder.form.perks"
+                :limits="builder.perkLimits"
+                :summary="builder.perkSummary()"
+                @toggle="builder.togglePerk"
+                @clear="builder.form.perks = []"
+            />
         </div>
 
         <details class="compact-card compact-notes" :open="!!builder.form.description">
@@ -177,6 +185,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import BuilderCompactSlot from "./BuilderCompactSlot.vue";
+import BuilderCompactPerks from "./BuilderCompactPerks.vue";
 import { upgradeCode } from "../upgradeCode";
 
 const { builder, config } = defineProps({

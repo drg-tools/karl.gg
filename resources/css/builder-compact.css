@@ -575,3 +575,48 @@
         }
     }
 }
+
+/* Compact perks card: every perk as a tile, passive then active, with the same hover tip as upgrades. */
+#loadout-builder .loadout-workbench {
+    .compact-perk-group {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    .compact-perk-count {
+        padding-top: 8px;
+        font: 600 10.5px var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .compact-perk-picks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .compact-perk .perk-badge {
+        --perk-size: 32px;
+    }
+    .compact-perk:hover .perk-badge:not(.is-equipped) img,
+    .compact-perk:focus-visible .perk-badge:not(.is-equipped) img {
+        opacity: 0.95;
+    }
+    .compact-perk:hover .perk-badge,
+    .compact-perk:focus-visible .perk-badge {
+        --perk-edge: var(--amber);
+    }
+    .compact-perk {
+        display: grid;
+    }
+    .compact-perk.is-unavailable .perk-badge {
+        opacity: 0.4;
+    }
+    .compact-perk .compact-tip > span {
+        white-space: pre-line;
+    }
+    .compact-perks .field-error {
+        margin: 8px 0 0;
+    }
+}

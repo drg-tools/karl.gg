@@ -165,6 +165,9 @@
                         :accent="$class['color']"
                     />
                 @endif
+                @if ($loadout->perks->isNotEmpty())
+                    <x-perk-card :perks="$loadout->perks" :accent="$class['color']" />
+                @endif
             </div>
         </section>
 

@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Models\EquipmentMod;
 use App\Models\Mod;
 use App\Models\Overclock;
+use App\Models\Perk;
 use Blaspsoft\Blasp\Enums\Severity;
 use Blaspsoft\Blasp\Rules\Profanity;
 use Illuminate\Foundation\Http\FormRequest;
@@ -36,6 +37,8 @@ class SaveLoadoutRequest extends FormRequest
             'overclocks.*' => ['required', 'integer', 'distinct', Rule::exists('overclocks', 'id')->where('character_id', $characterId)],
             'equipment_mods' => ['present', 'array', 'max:30'],
             'equipment_mods.*' => ['required', 'integer', 'distinct', Rule::exists('equipment_mods', 'id')->where('character_id', $characterId)],
+            'perks' => ['sometimes', 'array', 'max:'.array_sum(Perk::SLOT_LIMITS)],
+            'perks.*' => ['required', 'integer', 'distinct', Rule::exists('perks', 'id')],
         ];
     }
 
@@ -61,6 +64,12 @@ class SaveLoadoutRequest extends FormRequest
             }
             if ($equipmentMods->groupBy(fn (EquipmentMod $mod): string => $mod->equipment_id.':'.$mod->mod_tier)->contains(fn ($group): bool => $group->count() > 1)) {
                 $validator->errors()->add('equipment_mods', 'Choose one mod per equipment tier.');
+            }
+            $perkCounts = Perk::findMany($this->input('perks', []))->countBy('type');
+            foreach (Perk::SLOT_LIMITS as $type => $limit) {
+                if ($perkCounts->get($type, 0) > $limit) {
+                    $validator->errors()->add('perks', "Choose up to {$limit} {$type} perks.");
+                }
             }
             if ($validator->errors()->isNotEmpty()) {
                 return;

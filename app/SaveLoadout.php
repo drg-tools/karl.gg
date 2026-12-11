@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class SaveLoadout
 {
-    /** @param array{name: string, description?: ?string, character_id: int, throwable_id?: ?int, mods: array<int, int>, overclocks: array<int, int>, equipment_mods: array<int, int>} $data */
+    /** @param array{name: string, description?: ?string, character_id: int, throwable_id?: ?int, mods: array<int, int>, overclocks: array<int, int>, equipment_mods: array<int, int>, perks?: array<int, int>} $data */
     public function handle(array $data, ?User $user, ?Loadout $loadout = null): Loadout
     {
         return DB::transaction(function () use ($data, $user, $loadout): Loadout {
@@ -23,6 +23,9 @@ class SaveLoadout
             $loadout->mods()->sync($data['mods']);
             $loadout->overclocks()->sync($data['overclocks']);
             $loadout->equipment_mods()->sync($data['equipment_mods']);
+            if (array_key_exists('perks', $data)) {
+                $loadout->perks()->sync($data['perks']);
+            }
             if ($isNew && $user) {
                 $user->upVote($loadout);
             }
