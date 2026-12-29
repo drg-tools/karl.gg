@@ -75,17 +75,21 @@ class GameDataCatalog
                             : ['overclock_index' => $entry['overclock_index']];
                         $nameKey = $relation === 'mods' ? 'mod_name' : 'overclock_name';
                         $matches = $gun->exists ? $modelClass::where('gun_id', $gun->id)->where($identity)->get() : collect();
-                        if ($matches->count() > 1 || ($matches->isNotEmpty() && $matches->first()->{$nameKey} !== $entry[$nameKey])) {
+                        $allowedNames = [$entry[$nameKey]];
+                        if (isset($entry['previous_name'])) {
+                            $allowedNames[] = $entry['previous_name'];
+                        }
+                        if ($matches->count() > 1 || ($matches->isNotEmpty() && ! in_array($matches->first()->{$nameKey}, $allowedNames, true))) {
                             throw new RuntimeException("Slot conflict: {$weapon['name']} / {$entry[$nameKey]}.");
                         }
-                        if ($gun->exists && $modelClass::where('gun_id', $gun->id)->where($nameKey, $entry[$nameKey])->when($relation === 'mods', fn ($query) => $query->where('mod_tier', $entry['mod_tier']))->when($matches->isNotEmpty(), fn ($query) => $query->where('id', '!=', $matches->first()->id))->exists()) {
+                        if ($gun->exists && $modelClass::where('gun_id', $gun->id)->whereIn($nameKey, $allowedNames)->when($relation === 'mods', fn ($query) => $query->where('mod_tier', $entry['mod_tier']))->when($matches->isNotEmpty(), fn ($query) => $query->where('id', '!=', $matches->first()->id))->exists()) {
                             throw new RuntimeException("Name exists in another slot: {$entry[$nameKey]}.");
                         }
                         $record = $matches->first() ?? new $modelClass;
                         if ($record->exists && $record->character_id !== $character->id) {
                             throw new RuntimeException("Upgrade ownership conflict: {$entry[$nameKey]}.");
                         }
-                        $attributes = array_diff_key($entry, ['remove_stats' => true]);
+                        $attributes = array_diff_key($entry, ['remove_stats' => true, 'previous_name' => true]);
                         if (! $record->exists && $relation === 'overclocks') {
                             $attributes += $newOverclockCosts;
                         }

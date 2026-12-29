@@ -2954,7 +2954,7 @@
           "croppa_cost": 0,
           "enor_pearl_cost": 110,
           "jadiz_cost": 75,
-          "text_description": "Disables automatic fire, and changes the GK2 to fire in 3-round bursts at ~20 RoF. Additionally: +2 Damage, x1.115 Magazine Size, +10% Weakpoint Stun Chance. In exchange, x0.3 Rate of Fire.",
+          "text_description": "Fires 3-round bursts at ~20 RoF. If all three shots hit enemies, the third deals double damage. +2 Damage, x1.115 Magazine Size, +10% Weakpoint Stun Chance, x0.3 Rate of Fire.",
           "json_stats": {
             "dmg": {
               "name": "Damage",
