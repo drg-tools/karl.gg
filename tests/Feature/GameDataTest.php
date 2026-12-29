@@ -249,18 +249,61 @@ class GameDataTest extends TestCase
         $smartCluster = collect($launcherData['overclocks'])->firstWhere('overclock_name', 'Smart Cluster');
         $this->assertSame(8, $smartCluster['overclock_index']);
         $this->assertSame(0.8, $smartCluster['json_stats']['dmg']['value']);
-        $this->assertSame(0, $smartCluster['credits_cost']);
-        Overclock::findOrFail($smartCluster['id'])->update(['credits_cost' => 8000]);
+        $this->assertSame(7950, $smartCluster['credits_cost']);
+        $this->assertSame(125, $smartCluster['magnite_cost']);
 
         $seasonCatalog = $catalog->data($file);
         $this->assertSame([], $catalog->sync(apply: true, data: $seasonCatalog));
-        $this->assertDatabaseHas('overclocks', ['id' => $smartCluster['id'], 'credits_cost' => 8000]);
 
         foreach ($seasonCatalog['weapons'] as $weapon) {
             foreach ($weapon['overclocks'] as $overclock) {
                 $this->assertFileExists(public_path('assets/mods/optimized/'.$overclock['icon'].'.svg'));
             }
         }
+    }
+
+    public function test_shell_shocker_replaces_dragonfire_in_saved_builds_without_changing_slots(): void
+    {
+        $scout = Character::factory()->create(['name' => 'Scout']);
+        $catalog = app(GameDataCatalog::class);
+        $weapon = 'Jury-Rigged Boomstick';
+        $catalog->sync(true, $weapon);
+        $season = $catalog->data(database_path('seeders/game_data_season_7.json'));
+        $catalog->sync(true, $weapon, $season);
+        $overclock = Overclock::where('overclock_name', 'Shell Shocker')->firstOrFail();
+        $overclock->update([
+            'overclock_name' => 'Dragonfire Shells',
+            'credits_cost' => 0,
+            'json_stats' => json_encode([
+                'dmg' => ['name' => 'Damage', 'value' => 0, 'multiply' => true],
+                'ex1' => ['name' => 'Pellets', 'value' => 0, 'multiply' => true],
+                'ammo' => ['name' => 'Max Ammo', 'value' => 0.5, 'multiply' => true],
+                'clip' => ['name' => 'Magazine Size', 'value' => 0.5, 'multiply' => true],
+                'rate' => ['name' => 'Rate of Fire', 'value' => 0.5, 'multiply' => true],
+                'ex2' => ['name' => 'Stun Chance', 'value' => 0, 'percent' => true, 'multiply' => true],
+            ]),
+        ]);
+        $loadout = Loadout::factory()->create([
+            'user_id' => User::factory()->create()->id,
+            'character_id' => $scout->id,
+            'patch_id' => Patch::factory()->create()->id,
+        ]);
+        $loadout->overclocks()->attach($overclock);
+
+        $preview = $catalog->sync(false, $weapon, $season);
+        $this->assertSame('Shell Shocker', $preview[0]['changes']['overclock_name']['after']);
+        $this->assertSame('Dragonfire Shells', $overclock->refresh()->overclock_name);
+        $catalog->sync(true, $weapon, $season);
+
+        $this->assertSame('Shell Shocker', $loadout->overclocks()->findOrFail($overclock->id)->overclock_name);
+        $this->assertSame(8, $overclock->refresh()->overclock_index);
+        $this->assertSame(8000, $overclock->credits_cost);
+        $stats = json_decode($overclock->json_stats, true);
+        $this->assertCount(2, $stats);
+        $this->assertSame(-3, $stats['ex1']['value']);
+        $this->assertSame(2.5, $stats['ex12']['value']);
+        $this->assertTrue($stats['ex12']['multiply']);
+        $this->assertSame([], $catalog->sync(true, $weapon, $season));
     }
 
     public function test_season_seven_requires_an_existing_weapon(): void

@@ -1,20 +1,14 @@
 {
-  "target": "Season 07: Contingency Protocol (Experimental preview)",
+  "target": "Season 07: Contingency Protocol",
   "requires_existing_weapons": true,
-  "new_overclock_costs": {
-    "credits_cost": 0,
-    "magnite_cost": 0,
-    "bismor_cost": 0,
-    "umanite_cost": 0,
-    "croppa_cost": 0,
-    "enor_pearl_cost": 0,
-    "jadiz_cost": 0
-  },
   "limitations": [
-    "Experimental values may change. See SEASON_7_SOURCES.txt for release checks.",
-    "Forge costs omitted from the preview data default to zero when inserting new rows.",
-    "Icons use existing Karl.gg assets as placeholders for unverified in-game art.",
-    "The existing calculator handles only numeric modifiers it can express. Conditional effects are described in text."
+    "Conditional effects are described in text. Ammo rounding and special damage calculations are not simulated.",
+    "Brain Wave Scrambler and Berzerkovs use existing equivalent icons."
+  ],
+  "reviewed_at": "2026-12-29",
+  "sources": [
+    "https://deeprockgalactic.wiki.gg/wiki/Weapon_Overclocks?oldid=60085",
+    "https://store.steampowered.com/news/app/548430/view/692027738464191018"
   ],
   "weapons": [
     {
@@ -27,8 +21,8 @@
           "overclock_index": 7,
           "overclock_name": "Elemental Primer",
           "overclock_type": "Balanced",
-          "icon": "Icon_Upgrade_Heat",
-          "text_description": "Hits stack 10% elemental damage vulnerability and temperature sensitivity per shot for 10 seconds.",
+          "icon": "Icon_Upgrade_Special",
+          "text_description": "Health hits apply up to 12 stacks for 10 seconds. Each adds 10% vulnerability to fire, cold, electricity, radiation and corrosion, 5% to poison, and multiplies temperature thresholds by 0.9.",
           "json_stats": {
             "dmg": {
               "name": "Damage",
@@ -38,14 +32,21 @@
               "name": "Max Ammo",
               "value": -48
             }
-          }
+          },
+          "credits_cost": 7300,
+          "magnite_cost": 0,
+          "bismor_cost": 75,
+          "umanite_cost": 100,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 120
         },
         {
           "overclock_index": 8,
           "overclock_name": "Neurotoxin Minelets",
           "overclock_type": "Unstable",
           "icon": "Icon_Overclock_Neuro",
-          "text_description": "Terrain hits plant mines that release a neurotoxin cloud after arming.",
+          "text_description": "Terrain hits plant mines that arm after about 0.8 seconds. Proximity or a 4-second timer triggers an ignitable cloud lasting 6 seconds. Neurotoxin slows and poisons for 30 seconds.",
           "json_stats": {
             "dmg": {
               "name": "Damage",
@@ -57,7 +58,14 @@
               "value": 0.5,
               "multiply": true
             }
-          }
+          },
+          "credits_cost": 8650,
+          "magnite_cost": 130,
+          "bismor_cost": 0,
+          "umanite_cost": 0,
+          "croppa_cost": 95,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 70
         }
       ]
     },
@@ -72,7 +80,7 @@
           "overclock_name": "Field Magnifier",
           "overclock_type": "Unstable",
           "icon": "Icon_Upgrade_Area",
-          "text_description": "Normal and charged projectiles slow down and gain damage and radius in flight. Normal shots gain splash damage.",
+          "text_description": "Projectiles travel at half speed and grow three times, every 0.3 seconds for normal shots or 0.7 seconds for charged shots. Damage and radius scale up to 2.2x, or 1.78x for Thin Containment Field.",
           "json_stats": {
             "dmg": {
               "name": "Damage",
@@ -93,8 +101,20 @@
             "ex14": {
               "name": "Normal Shot Area Damage",
               "value": 5
+            },
+            "rate": {
+              "name": "Rate of Fire",
+              "value": 0.25,
+              "multiply": true
             }
-          }
+          },
+          "credits_cost": 7600,
+          "magnite_cost": 0,
+          "bismor_cost": 65,
+          "umanite_cost": 95,
+          "croppa_cost": 140,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 0
         }
       ]
     },
@@ -108,23 +128,43 @@
           "overclock_index": 7,
           "overclock_name": "Sinusoidal Amplifier",
           "overclock_type": "Balanced",
-          "icon": "Icon_Upgrade_TemperatureCoolDown",
-          "text_description": "Damage cycles from 3 below to 9 above the ordinary damage value.",
+          "icon": "Icon_Upgrade_Special",
+          "text_description": "Damage cycles between −3 and +9 over 6.3 seconds. Cooling increases by 1.5 per second.",
           "json_stats": {
             "reload": {
               "name": "Cooling Rate",
               "value": 50,
               "percent": true
             }
-          }
+          },
+          "credits_cost": 8900,
+          "magnite_cost": 0,
+          "bismor_cost": 100,
+          "umanite_cost": 0,
+          "croppa_cost": 70,
+          "enor_pearl_cost": 120,
+          "jadiz_cost": 0
         },
         {
           "overclock_index": 8,
           "overclock_name": "Brain Wave Scrambler",
           "overclock_type": "Unstable",
           "icon": "Icon_Upgrade_Pheremones",
-          "text_description": "Hits can briefly turn grunts, slashers and guards into allies. Damage is reduced, with a further penalty against those glyphids.",
-          "json_stats": {}
+          "text_description": "Each hit has a 6% chance to control a Grunt, Slasher or Guard for 10 seconds. These targets take a further 0.55x damage.",
+          "json_stats": {
+            "dmg": {
+              "name": "Damage",
+              "value": 0.7,
+              "multiply": true
+            }
+          },
+          "credits_cost": 8550,
+          "magnite_cost": 70,
+          "bismor_cost": 95,
+          "umanite_cost": 0,
+          "croppa_cost": 140,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 0
         }
       ]
     },
@@ -138,8 +178,8 @@
           "overclock_index": 7,
           "overclock_name": "Manual Detonator",
           "overclock_type": "Balanced",
-          "icon": "Icon_Upgrade_Explosion",
-          "text_description": "Grenades stick and detonate on trigger release. Holding the trigger builds up to 80 extra area damage and 1 m extra radius.",
+          "icon": "Icon_Overclock_Slowdown",
+          "text_description": "Grenades stick and detonate on trigger release. Each full second after firing adds 70 area damage and 0.65 m radius, up to 2 seconds.",
           "json_stats": {
             "ex1": {
               "name": "Effect Radius",
@@ -151,14 +191,21 @@
               "percent": true,
               "multiply": true
             }
-          }
+          },
+          "credits_cost": 8450,
+          "magnite_cost": 0,
+          "bismor_cost": 65,
+          "umanite_cost": 0,
+          "croppa_cost": 140,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 100
         },
         {
           "overclock_index": 8,
           "overclock_name": "Smart Cluster",
           "overclock_type": "Unstable",
-          "icon": "Icon_Upgrade_AreaDamage",
-          "text_description": "Grenades split into seven smaller projectiles that can home toward nearby enemies.",
+          "icon": "Icon_Upgrade_Arperture_Extension",
+          "text_description": "After about 7 m or on impact, the grenade splits into seven smaller grenades that seek nearby enemies.",
           "json_stats": {
             "ex8": {
               "name": "Direct Damage",
@@ -185,15 +232,36 @@
               "percent": true,
               "multiply": true
             }
-          }
+          },
+          "credits_cost": 7950,
+          "magnite_cost": 125,
+          "bismor_cost": 65,
+          "umanite_cost": 0,
+          "croppa_cost": 100,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 0
         },
         {
           "overclock_index": 9,
           "overclock_name": "Supercell Payload",
           "overclock_type": "Unstable",
-          "icon": "Icon_Overclock_Slowdown",
-          "text_description": "Impact creates a persistent field that damages and slows enemies.",
-          "json_stats": {}
+          "icon": "Icon_Upgrade_Electricity",
+          "text_description": "Replaces the explosion with a 5-second electric field. Every 0.5 seconds it deals 42% of area damage to enemies without causing fear.",
+          "json_stats": {
+            "ex3": {
+              "name": "Fear Factor",
+              "value": 0,
+              "percent": true,
+              "multiply": true
+            }
+          },
+          "credits_cost": 7950,
+          "magnite_cost": 0,
+          "bismor_cost": 100,
+          "umanite_cost": 125,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 65,
+          "jadiz_cost": 0
         }
       ]
     },
@@ -207,8 +275,8 @@
           "overclock_index": 8,
           "overclock_name": "Velocity Rounds",
           "overclock_type": "Balanced",
-          "icon": "Icon_Upgrade_ProjectileSpeed",
-          "text_description": "The beam travels 40% faster and gains damage as it travels.",
+          "icon": "Icon_Upgrade_Ammo",
+          "text_description": "Faster beams gain 500 base DPS per second in flight before the damage multiplier applies.",
           "json_stats": {
             "dmg": {
               "name": "Beam DPS",
@@ -220,8 +288,25 @@
               "value": 0.25,
               "percent": true,
               "multiply": true
+            },
+            "ammo": {
+              "name": "Max Ammo",
+              "value": 1.3,
+              "multiply": true
+            },
+            "clip": {
+              "name": "Magazine Size",
+              "value": 1.67,
+              "multiply": true
             }
-          }
+          },
+          "credits_cost": 7300,
+          "magnite_cost": 95,
+          "bismor_cost": 75,
+          "umanite_cost": 120,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 0
         }
       ]
     },
@@ -235,16 +320,39 @@
           "overclock_index": 7,
           "overclock_name": "Prismatic Lens",
           "overclock_type": "Balanced",
-          "icon": "Icon_Upgrade_Area",
-          "text_description": "Splits the beam into eight cycling beams. Multiple beams can hit one target.",
-          "json_stats": {}
+          "icon": "Icon_Upgrade_Arperture_Extension",
+          "text_description": "Splits the beam into eight rotating beams. Up to five can lock onto targets in the crosshair. Damage and radius modifiers apply per beam.",
+          "json_stats": {
+            "dmg": {
+              "name": "Damage",
+              "value": 0.4,
+              "multiply": true
+            },
+            "ex2": {
+              "name": "Area Damage",
+              "value": 0.3,
+              "multiply": true
+            },
+            "ex3": {
+              "name": "Effect Radius",
+              "value": 0.5,
+              "multiply": true
+            }
+          },
+          "credits_cost": 8950,
+          "magnite_cost": 100,
+          "bismor_cost": 0,
+          "umanite_cost": 125,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 70,
+          "jadiz_cost": 0
         },
         {
           "overclock_index": 8,
           "overclock_name": "Shield Transfer Module",
           "overclock_type": "Unstable",
-          "icon": "Icon_Upgrade_Resistance",
-          "text_description": "Restore teammates’ shields by shooting them. Hitting shielded teammates or sentries can trigger splash damage. Ordinary hits lose their splash and direct heating.",
+          "icon": "Icon_Upgrade_Special",
+          "text_description": "Locks onto teammates and sentries, restoring 1 shield per hit to dwarves. Only these targets generate a growing damage field. Ordinary hits deal direct damage without heat or splash.",
           "json_stats": {
             "ex1": {
               "name": "Direct Target Heating",
@@ -254,8 +362,23 @@
             },
             "ex2": {
               "name": "Area Damage",
-              "value": -2
+              "value": 1.2,
+              "multiply": true
             },
+            "dmg": {
+              "name": "Damage",
+              "value": 1.9,
+              "multiply": true
+            }
+          },
+          "credits_cost": 8650,
+          "magnite_cost": 0,
+          "bismor_cost": 100,
+          "umanite_cost": 0,
+          "croppa_cost": 75,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 140,
+          "remove_stats": {
             "ex3": {
               "name": "Effect Radius",
               "value": 0.0,
@@ -275,7 +398,7 @@
           "overclock_index": 8,
           "overclock_name": "Magnetic Barrel Alignment",
           "overclock_type": "Clean",
-          "icon": "Icon_Upgrade_FireRate",
+          "icon": "Icon_Upgrade_Recoil",
           "text_description": "Increases the rate of fire and halves recoil.",
           "json_stats": {
             "rate": {
@@ -288,7 +411,14 @@
               "percent": true,
               "multiply": true
             }
-          }
+          },
+          "credits_cost": 8450,
+          "magnite_cost": 130,
+          "bismor_cost": 0,
+          "umanite_cost": 0,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 75,
+          "jadiz_cost": 95
         }
       ]
     },
@@ -303,7 +433,7 @@
           "overclock_name": "Stopping Power",
           "overclock_type": "Clean",
           "icon": "Icon_Upgrade_Stun",
-          "text_description": "Improves stun chance and duration, and deals 30% more damage to stunned targets.",
+          "text_description": "Deals 30% more damage to stunned enemies. Slows stun-immune enemies by 50% for 2 seconds.",
           "json_stats": {
             "ex4": {
               "name": "Stun Chance",
@@ -314,14 +444,21 @@
               "name": "Stun Duration",
               "value": 1.5
             }
-          }
+          },
+          "credits_cost": 8300,
+          "magnite_cost": 105,
+          "bismor_cost": 0,
+          "umanite_cost": 0,
+          "croppa_cost": 65,
+          "enor_pearl_cost": 120,
+          "jadiz_cost": 0
         },
         {
           "overclock_index": 8,
           "overclock_name": "Dismantler Rounds",
           "overclock_type": "Unstable",
           "icon": "Icon_Upgrade_ArmorBreaking",
-          "text_description": "Armor hits damage the plate over time and trigger an explosion when it breaks or the effect expires.",
+          "text_description": "Light and medium armor hits explode immediately. Rounds drill into heavy armor and explode when it breaks or after 3 seconds.",
           "json_stats": {
             "dmg": {
               "name": "Damage",
@@ -333,7 +470,14 @@
               "value": 0.5,
               "multiply": true
             }
-          }
+          },
+          "credits_cost": 8250,
+          "magnite_cost": 0,
+          "bismor_cost": 0,
+          "umanite_cost": 70,
+          "croppa_cost": 110,
+          "enor_pearl_cost": 125,
+          "jadiz_cost": 0
         }
       ]
     },
@@ -348,17 +492,31 @@
           "overclock_name": "Trick Shot",
           "overclock_type": "Balanced",
           "icon": "Icon_Upgrade_Ricoshet",
-          "text_description": "Shots ricochet twice off terrain or enemies and can seek nearby targets after a bounce.",
+          "text_description": "Shots bounce once off terrain toward a nearby enemy instead of penetrating terrain. Hits can redirect the shot toward another enemy.",
           "json_stats": {
+            "rate": {
+              "name": "Charge Speed",
+              "value": 1.5,
+              "percent": true,
+              "multiply": true
+            },
+            "ex3": {
+              "name": "Trail Duration",
+              "value": 0.5,
+              "multiply": true
+            }
+          },
+          "credits_cost": 8300,
+          "magnite_cost": 105,
+          "bismor_cost": 0,
+          "umanite_cost": 70,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 120,
+          "remove_stats": {
             "ammo": {
               "name": "Max Ammo",
               "value": 2.0,
-              "multiply": true
-            },
-            "rate": {
-              "name": "Charge Speed",
-              "value": 2.0,
-              "percent": true,
               "multiply": true
             },
             "reload": {
@@ -372,7 +530,7 @@
           "overclock_name": "Delayed Discharge",
           "overclock_type": "Unstable",
           "icon": "Icon_Upgrade_Electricity",
-          "text_description": "The trail releases a damaging pulse when it expires, including after a partial-charge shot.",
+          "text_description": "When the trail expires, a 1.2 m radius lightning burst electrocutes targets and deals 190 electric damage at full charge. Damage scales with partial shots and overcharging.",
           "json_stats": {
             "ammo": {
               "name": "Max Ammo",
@@ -382,7 +540,14 @@
               "name": "Trail Duration",
               "value": -3
             }
-          }
+          },
+          "credits_cost": 8550,
+          "magnite_cost": 0,
+          "bismor_cost": 105,
+          "umanite_cost": 0,
+          "croppa_cost": 140,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 75
         }
       ]
     },
@@ -396,8 +561,8 @@
           "overclock_index": 7,
           "overclock_name": "Shockwave Amplifier",
           "overclock_type": "Unstable",
-          "icon": "Icon_Upgrade_AreaDamage",
-          "text_description": "Replaces the pellet shot with a forward shockwave. Pellet-count upgrades can change the shockwave’s effect.",
+          "icon": "Icon_Upgrade_Area",
+          "text_description": "Replaces pellets with a piercing projectile that explodes on terrain or after 10 m. Pellet upgrades still increase projectile and explosion damage.",
           "json_stats": {
             "ex5": {
               "name": "Front AoE shock wave Damage",
@@ -406,23 +571,55 @@
             "reload": {
               "name": "Reload Time",
               "value": -0.6
-            }
-          }
-        },
-        {
-          "overclock_index": 8,
-          "overclock_name": "Dragonfire Shells",
-          "overclock_type": "Unstable",
-          "icon": "Icon_Upgrade_Heat",
-          "text_description": "Fires a lingering fire zone in place of pellets. Direct pellet damage and pellet stun are removed.",
-          "json_stats": {
-            "dmg": {
-              "name": "Damage",
-              "value": 0.0,
+            },
+            "ammo": {
+              "name": "Max Ammo",
+              "value": 0.6,
               "multiply": true
             },
             "ex1": {
               "name": "Pellets",
+              "value": 0,
+              "multiply": true
+            }
+          },
+          "credits_cost": 8650,
+          "magnite_cost": 0,
+          "bismor_cost": 75,
+          "umanite_cost": 90,
+          "croppa_cost": 125,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 0
+        },
+        {
+          "overclock_index": 8,
+          "overclock_name": "Shell Shocker",
+          "overclock_type": "Unstable",
+          "icon": "Icon_Upgrade_Electricity",
+          "text_description": "Pellets deal normal damage and create a 2 m electric field on first impact or after 5 m. Each field lasts 5 seconds and electrocutes enemies for 24 damage per second.",
+          "json_stats": {
+            "ex1": {
+              "name": "Pellets",
+              "value": -3
+            },
+            "ex12": {
+              "name": "Base Spread",
+              "value": 2.5,
+              "percent": true,
+              "multiply": true
+            }
+          },
+          "credits_cost": 8000,
+          "magnite_cost": 75,
+          "bismor_cost": 135,
+          "umanite_cost": 0,
+          "croppa_cost": 105,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 0,
+          "previous_name": "Dragonfire Shells",
+          "remove_stats": {
+            "dmg": {
+              "name": "Damage",
               "value": 0.0,
               "multiply": true
             },
@@ -462,7 +659,7 @@
           "overclock_name": "Berzerkovs",
           "overclock_type": "Balanced",
           "icon": "Icon_Upgrade_ScareEnemies",
-          "text_description": "Reloading frightens nearby enemies. Shots deal more damage with much wider spread.",
+          "text_description": "Emptying the magazine frightens susceptible enemies within 6 m.",
           "json_stats": {
             "dmg": {
               "name": "Damage",
@@ -470,18 +667,25 @@
             },
             "ex1": {
               "name": "Base Spread",
-              "value": 3.0,
+              "value": 2,
               "percent": true,
               "multiply": true
             }
-          }
+          },
+          "credits_cost": 7800,
+          "magnite_cost": 60,
+          "bismor_cost": 120,
+          "umanite_cost": 0,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 0,
+          "jadiz_cost": 95
         },
         {
           "overclock_index": 7,
           "overclock_name": "Tactical Mobility",
           "overclock_type": "Balanced",
           "icon": "Icon_Upgrade_MovementSpeed",
-          "text_description": "Increases movement speed while firing and tightens horizontal spread.",
+          "text_description": "Move 50% faster while firing with half the horizontal spread.",
           "json_stats": {
             "rate": {
               "name": "Combined Rate of Fire",
@@ -489,17 +693,25 @@
             },
             "ex9": {
               "name": "Movement Speed While Using",
-              "value": 50,
-              "percent": true
+              "value": 1.5,
+              "percent": true,
+              "multiply": true
             }
-          }
+          },
+          "credits_cost": 8500,
+          "magnite_cost": 0,
+          "bismor_cost": 0,
+          "umanite_cost": 0,
+          "croppa_cost": 70,
+          "enor_pearl_cost": 120,
+          "jadiz_cost": 100
         },
         {
           "overclock_index": 8,
           "overclock_name": "High Caliber Rounds",
           "overclock_type": "Unstable",
-          "icon": "Icon_Upgrade_DamageGeneral",
-          "text_description": "Trades ammo and fire rate for damage and accuracy.",
+          "icon": "Icon_Upgrade_Aim",
+          "text_description": "Heavier rounds improve damage, weakpoint damage and accuracy at the cost of ammo, magazine size and fire rate.",
           "json_stats": {
             "dmg": {
               "name": "Damage",
@@ -517,8 +729,27 @@
               "name": "Combined Rate of Fire",
               "value": 0.5,
               "multiply": true
+            },
+            "ex1": {
+              "name": "Base Spread",
+              "value": 0.25,
+              "percent": true,
+              "multiply": true
+            },
+            "ex4": {
+              "name": "Weakpoint Damage Bonus",
+              "value": 1.5,
+              "percent": true,
+              "multiply": true
             }
-          }
+          },
+          "credits_cost": 7050,
+          "magnite_cost": 90,
+          "bismor_cost": 120,
+          "umanite_cost": 0,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 80,
+          "jadiz_cost": 0
         }
       ]
     },
@@ -532,13 +763,9 @@
           "overclock_index": 7,
           "overclock_name": "Quickdraw Quiver",
           "overclock_type": "Unstable",
-          "icon": "Icon_Upgrade_Ammo",
-          "text_description": "Carry more standard bolts and reload faster at the cost of damage, special bolts and slower bolt switching.",
+          "icon": "Icon_Upgrade_FireRate",
+          "text_description": "Carry more normal bolts and reload them 0.8 seconds faster. Special bolts reload normally. Carry fewer special bolts and take twice as long to switch bolt types.",
           "json_stats": {
-            "dmg": {
-              "name": "Damage",
-              "value": -15
-            },
             "ammo": {
               "name": "Max Ammo",
               "value": 1.75,
@@ -546,14 +773,84 @@
             },
             "ex7": {
               "name": "Special Ammo",
-              "value": 0.33,
+              "value": 0.34,
               "multiply": true
             },
             "reload": {
               "name": "Reload Time",
               "value": -0.8
+            },
+            "ex2": {
+              "name": "Ammo Swap Time",
+              "value": 2,
+              "multiply": true
+            }
+          },
+          "credits_cost": 7050,
+          "magnite_cost": 0,
+          "bismor_cost": 105,
+          "umanite_cost": 125,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 65,
+          "jadiz_cost": 0,
+          "remove_stats": {
+            "dmg": {
+              "name": "Damage",
+              "value": -15
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "Deepcore GK2",
+      "character": "Scout",
+      "character_slot": 1,
+      "mods": [],
+      "overclocks": [
+        {
+          "overclock_type": "Balanced",
+          "overclock_index": 6,
+          "overclock_name": "Burst Fire",
+          "credits_cost": 8300,
+          "magnite_cost": 0,
+          "bismor_cost": 0,
+          "umanite_cost": 140,
+          "croppa_cost": 0,
+          "enor_pearl_cost": 110,
+          "jadiz_cost": 75,
+          "text_description": "Fires 3-round bursts at ~20 RoF. If all three shots hit enemies, the third deals double damage. +2 Damage, x1.115 Magazine Size, +10% Weakpoint Stun Chance, x0.3 Rate of Fire.",
+          "json_stats": {
+            "dmg": {
+              "name": "Damage",
+              "value": 2
+            },
+            "clip": {
+              "name": "Magazine Size",
+              "value": 1.115,
+              "multiply": true
+            },
+            "rate": {
+              "name": "Rate of Fire",
+              "value": 0.3,
+              "multiply": true
+            },
+            "ex2": {
+              "name": "Weakpoint Stun Chance",
+              "value": 10,
+              "percent": true
+            },
+            "ex12": {
+              "name": "Burst Fire",
+              "value": 1,
+              "boolean": true
+            },
+            "ex13": {
+              "name": "Burst Size",
+              "value": 3
+            }
+          },
+          "icon": "Icon_Upgrade_Special"
         }
       ]
     }
