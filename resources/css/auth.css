@@ -58,7 +58,7 @@
         width: 16px;
         height: 16px;
         color: var(--amber);
-        background: var(--bg);
+        background-color: var(--bg);
         border: 1px solid var(--line-2);
         border-radius: 0;
         cursor: pointer;
