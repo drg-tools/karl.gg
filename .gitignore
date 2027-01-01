@@ -36,3 +36,6 @@ schema-directives.graphql
 
 # Claude Code worktrees
 /.claude/worktrees/
+
+/test-results/
+/playwright-report/
